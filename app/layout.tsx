@@ -1,25 +1,46 @@
-
-import type { Metadata } from "next";
-import type { ReactNode } from "react";
+import type { Metadata, Viewport } from "next";
+import { Bricolage_Grotesque, Newsreader } from "next/font/google";
 import "./globals.css";
 
+const display = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const text = Newsreader({
+  subsets: ["latin"],
+  variable: "--font-text",
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Rahul Jadhav | Founder & Strategic Advisor",
+  title: "Sanchay Finserv | Rahul Jadhav, entrepreneur and financial adviser",
   description:
-    "The work, ventures and advisory philosophy of Rahul Jadhav. Building businesses with clarity, discipline and a long-term perspective.",
+    "Rahul Jadhav is an entrepreneur, business leader and Financial & Wealth Adviser with HDFC Life. Explore his ventures and advisory work.",
   openGraph: {
-    title: "Rahul Jadhav | Founder & Strategic Advisor",
+    title: "Sanchay Finserv | Rahul Jadhav",
     description:
-      "A long-term perspective on business, wealth and growth.",
+      "Entrepreneur, business leader and financial adviser. Building businesses, thinking long term.",
     type: "website",
+    locale: "en_IN",
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0B2545",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{ children: ReactNode }>) {
+}: {
+  children: React.ReactNode;
+}) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${display.variable} ${text.variable}`}>
       <body>{children}</body>
     </html>
   );

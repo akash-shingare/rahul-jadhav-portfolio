@@ -1,19 +1,32 @@
-import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
+import { ArrowUp } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="footer">
-      <div className="container footer-inner">
-        <a className="footer-brand" href="#top">RJ<span>.</span></a>
-        <p>© {new Date().getFullYear()} Rahul Jadhav. All rights reserved.</p>
-        <a href="#top">BACK TO TOP <ArrowUpRight size={14} /></a>
-      </div>
-
-      <div className="container footer-legal">
-        Information on this website is for general informational
-        purposes only and should not be construed as investment
-        advice or a solicitation. Please verify all credentials,
-        registrations and service details before publishing.
+    <footer className="footer on-dark">
+      <div className="wrap">
+        <div className="footer-row">
+          <a className="brand" href="#top" aria-label="Sanchay Finserv, back to top">
+            <Image
+              src="/sanchay-finserv-logo-light.svg"
+              alt="Sanchay Finserv"
+              width={149}
+              height={40}
+            />
+          </a>
+          <p className="copyright">
+            &copy; {new Date().getFullYear()} Sanchay Finserv. All rights
+            reserved.
+          </p>
+          <a className="to-top" href="#top">
+            Back to top <ArrowUp size={16} aria-hidden="true" />
+          </a>
+        </div>
+        <p className="legal">
+          Information on this website is for general informational purposes
+          only and should not be construed as investment advice or a
+          solicitation.
+        </p>
       </div>
     </footer>
   );

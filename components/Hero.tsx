@@ -1,121 +1,129 @@
 "use client";
 
 import Image from "next/image";
-import {
-  ArrowDownRight,
-  ArrowUpRight,
-  ChevronDown,
-  Sparkles,
-} from "lucide-react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import type { MotionProps } from "framer-motion";
+import { site } from "@/lib/siteData";
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 28 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] as const },
-  },
-};
+const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export default function Hero() {
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll();
-  const heroY = useTransform(scrollYProgress, [0, 0.45], [0, 100]);
+
+  const rise = (delay: number): MotionProps =>
+    reduce
+      ? {}
+      : {
+          initial: { y: "110%" },
+          animate: { y: 0 },
+          transition: { duration: 0.9, delay, ease: EASE },
+        };
+
+  const fade = (delay: number): MotionProps =>
+    reduce
+      ? {}
+      : {
+          initial: { opacity: 0 },
+          animate: { opacity: 1 },
+          transition: { duration: 0.8, delay, ease: EASE },
+        };
+
+  const reveal = (delay: number): MotionProps =>
+    reduce
+      ? {}
+      : {
+          initial: { clipPath: "inset(100% 0 0 0)" },
+          animate: { clipPath: "inset(0% 0 0 0)" },
+          transition: { duration: 1.1, delay, ease: EASE },
+        };
+
+  const bar = (delay: number): MotionProps =>
+    reduce
+      ? {}
+      : {
+          initial: { scaleY: 0 },
+          animate: { scaleY: 1 },
+          transition: { duration: 0.9, delay, ease: EASE },
+        };
 
   return (
-    <section className="hero" id="top">
-      <div className="hero-grain" />
-      <div className="hero-orbit orbit-one" />
-      <div className="hero-orbit orbit-two" />
-
-      <div className="container hero-layout">
-        <motion.div
-          className="hero-copy"
-          initial="hidden"
-          animate="visible"
-          variants={{
-            visible: { transition: { staggerChildren: reduce ? 0 : 0.12 } },
-          }}
-        >
-          <motion.div className="eyebrow" variants={fadeUp}>
-            <span className="status-dot" />
-            BUILDING BUSINESSES. THINKING LONG TERM.
-          </motion.div>
-
-          <motion.h1 variants={fadeUp}>
-            A clear vision.
-            <br />
-            <em>A lasting impact.</em>
-          </motion.h1>
-
-          <motion.p className="hero-intro" variants={fadeUp}>
-            I&apos;m Rahul Jadhav — entrepreneur, business leader and
-            strategic advisor. I build with conviction and believe
-            the best decisions are made with clarity, discipline and
-            a long-term view.
+    <section id="top" className="hero on-dark">
+      <div className="wrap hero-grid">
+        <div className="hero-copy">
+          <motion.p className="hero-tag" {...fade(0.05)}>
+            Building businesses. Thinking long term.
           </motion.p>
 
-          <motion.div className="hero-actions" variants={fadeUp}>
-            <a className="button button-light" href="#about">
-              Explore my work <ArrowDownRight size={17} />
+          <h1 className="hero-title">
+            <span className="line">
+              <motion.span className="line-inner" {...rise(0.15)}>
+                A clear vision.
+              </motion.span>
+            </span>
+            <span className="line line-gold">
+              <motion.span className="line-inner" {...rise(0.3)}>
+                A lasting impact.
+              </motion.span>
+            </span>
+          </h1>
+
+          <motion.p className="hero-intro" {...fade(0.6)}>
+            I&apos;m {site.person}, entrepreneur, business leader and strategic
+            advisor. I build with conviction and believe the best decisions are
+            made with clarity, discipline and a long-term view.
+          </motion.p>
+
+          <motion.div className="hero-actions" {...fade(0.75)}>
+            <a className="btn btn-gold" href="#ventures">
+              Explore my work
             </a>
-            <a className="text-link" href="#contact">
-              Start a conversation <ArrowUpRight size={16} />
+            <a className="link-light" href="#contact">
+              Start a conversation
             </a>
           </motion.div>
+        </div>
 
-          <motion.div className="hero-meta" variants={fadeUp}>
-            <span>01 / 04</span>
-            <span className="meta-line" />
-            <span>ENTREPRENEURSHIP &amp; ADVISORY</span>
-          </motion.div>
-        </motion.div>
-
-        <motion.div className="hero-visual" style={reduce ? {} : { y: heroY }}>
-          <div className="portrait-frame">
-            <Image
-              src="/rahul-office.png"
-              alt="Rahul Jadhav in his office"
-              fill
-              priority
-              sizes="(max-width: 900px) 80vw, 42vw"
-              className="portrait-image"
+        <figure className="portrait-wrap">
+          <div className="portrait-card">
+            <motion.span
+              className="portrait-block"
+              aria-hidden="true"
+              {...fade(0.9)}
             />
-            <div className="portrait-shade" />
-            <div className="portrait-caption">
-              <span>RAHUL JADHAV</span>
-              <span>FOUNDER &amp; CEO</span>
+
+            <div className="bars" aria-hidden="true">
+              <motion.span className="bar bar-1" {...bar(0.8)} />
+              <motion.span className="bar bar-2" {...bar(0.95)} />
+              <motion.span className="bar bar-3" {...bar(1.1)} />
             </div>
+
+            <motion.div className="portrait-frame" {...reveal(0.45)}>
+              {site.photo ? (
+                <Image
+                  src={site.photo}
+                  alt={`${site.person} in his office`}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 90vw, 440px"
+                  className="portrait-img"
+                />
+              ) : (
+                <span className="monogram" aria-hidden="true">
+                  RJ
+                </span>
+              )}
+            </motion.div>
           </div>
 
-          <motion.div
-            className="floating-note note-top"
-            animate={reduce ? {} : { y: [0, -9, 0] }}
-            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <Sparkles size={15} />
-            <span>Driven by purpose</span>
-          </motion.div>
-
-          <motion.div
-            className="floating-note note-bottom"
-            animate={reduce ? {} : { y: [0, 9, 0] }}
-            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <span className="note-index">03</span>
-            <span>VENTURES<br />AND BEYOND</span>
-            <ArrowUpRight size={16} />
-          </motion.div>
-
-          <div className="visual-ring" />
-        </motion.div>
+          <motion.figcaption className="portrait-meta" {...fade(1.0)}>
+            <span>
+              <strong>{site.person}</strong>
+              <small>Founder &amp; CEO</small>
+            </span>
+            <em>Driven by purpose</em>
+          </motion.figcaption>
+        </figure>
       </div>
-
-      <a className="scroll-cue" href="#about">
-        <span>SCROLL TO DISCOVER</span>
-        <ChevronDown size={15} />
-      </a>
     </section>
   );
 }

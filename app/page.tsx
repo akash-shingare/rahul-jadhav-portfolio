@@ -1,25 +1,27 @@
-"use client";
-
-import ScrollProgress from "@/components/ScrollProgress";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import AboutSection from "@/components/AboutSection";
-import VenturesSection from "@/components/VenturesSection";
-import AdvisorySection from "@/components/AdvisorySection";
-import ContactSection from "@/components/ContactSection";
+import About from "@/components/About";
+import Ventures from "@/components/Ventures";
+import Advisory from "@/components/Advisory";
+import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <main>
-      <ScrollProgress />
+    <>
+      <a className="fixed left-4 -top-20 z-[100] rounded-[10px] bg-gold px-[18px] py-3 font-display font-semibold text-navy transition-[top] duration-200 focus:top-4 skip-link" href="#main">
+        Skip to content
+      </a>
       <Header />
-      <Hero />
-      <AboutSection />
-      <VenturesSection />
-      <AdvisorySection />
-      <ContactSection />
+      <main id="main">
+        <Hero />
+        <About />
+        <Ventures />
+        <Advisory />
+        <Contact />
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }
+

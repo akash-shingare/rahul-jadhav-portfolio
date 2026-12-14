@@ -1,63 +1,100 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { navItems } from "@/lib/siteData";
 
 export default function Header() {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [solid, setSolid] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setSolid(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
 
   return (
-    <>
-      <header className="site-header">
-        <a className="wordmark" href="#top" aria-label="Rahul Jadhav home">
-          <span>RJ</span>
-          <i />
+    <header className={`site-header on-dark${solid || open ? " is-solid" : ""}`}>
+      <div className="wrap header-inner">
+        <a className="brand" href="#top" aria-label="Sanchay Finserv, back to top">
+          <Image
+            src="/sanchay-finserv-logo-light.svg"
+            alt="Sanchay Finserv"
+            width={163}
+            height={44}
+            priority
+          />
         </a>
 
-        <nav className="desktop-nav" aria-label="Main navigation">
-          {navItems.map(([label, href]) => (
-            <a key={label} href={href}>{label}</a>
+        <nav className="nav" aria-label="Main navigation">
+          {navItems.map((item) => (
+            <a key={item.href} href={item.href}>
+              {item.label}
+            </a>
           ))}
         </nav>
 
-        <a className="header-cta" href="#contact">
-          Let&apos;s talk <ArrowUpRight size={15} />
+        <a className="btn btn-gold btn-small header-cta" href="#contact">
+          Let&apos;s talk
         </a>
 
         <button
-          className="menu-toggle"
-          onClick={() => setMenuOpen((open) => !open)}
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-navigation"
           type="button"
+          className="menu-toggle"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          onClick={() => setOpen((v) => !v)}
         >
-          {menuOpen ? <X /> : <Menu />}
+          {open ? <X size={22} /> : <Menu size={22} />}
         </button>
-      </header>
+      </div>
 
       <AnimatePresence>
-        {menuOpen && (
+        {open && (
           <motion.nav
-            id="mobile-navigation"
+            id="mobile-menu"
             className="mobile-menu"
             aria-label="Mobile navigation"
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.25 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
           >
-            {navItems.map(([label, href]) => (
-              <a key={label} href={href} onClick={() => setMenuOpen(false)}>
-                {label}
-                <ArrowUpRight size={16} />
+            {navItems.map((item) => (
+              <a key={item.href} href={item.href} onClick={() => setOpen(false)}>
+                {item.label}
               </a>
             ))}
+            <a
+              className="btn btn-gold"
+              href="#contact"
+              onClick={() => setOpen(false)}
+            >
+              Let&apos;s talk
+            </a>
           </motion.nav>
         )}
       </AnimatePresence>
-    </>
+    </header>
   );
 }

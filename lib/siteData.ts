@@ -1,95 +1,88 @@
-export const profile = {
-  name: "Rahul Jadhav",
-  role: "Founder · CEO · Strategic Advisor",
-  email: "rahul@erfolgganar.com",
+export const site = {
+  name: "Sanchay Finserv",
+  person: "Rahul Jadhav",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
   phone: "+91 77100 30892",
+  phoneHref: "tel:+917710030892",
+  /** Put a portrait in /public (for example "/rahul.jpg") and set the path here. */
+  photo: "/rahul-office.png" as string | null,
 };
 
-export const navItems = [
-  ["About", "#about"],
-  ["Ventures", "#ventures"],
-  ["Advisory", "#advisory"],
-  ["Contact", "#contact"],
-] as const;
+export const navItems: ReadonlyArray<{ label: string; href: string }> = [
+  { label: "About", href: "#about" },
+  { label: "Ventures", href: "#ventures" },
+  { label: "Advisory", href: "#advisory" },
+  { label: "Contact", href: "#contact" },
+];
+
+
+export const approach = [
+  {
+    title: "Start with your goals",
+    text: "Begin with what matters to you and the future you want to plan for.",
+  },
+  {
+    title: "Understand your options",
+    text: "Review relevant protection and long-term savings options clearly.",
+  },
+  {
+    title: "Think long term",
+    text: "Make considered choices with your changing needs in mind.",
+  },
+];
 
 export const ventures = [
   {
-    number: "01",
+    sector: "Manufacturing",
     name: "Erfolg Ganar Pvt. Ltd.",
-    category: "Manufacturing",
-    description:
-      "Laboratory equipment manufacturer with an international footprint, exporting to more than five countries.",
+    text: "Laboratory equipment manufacturer with an international footprint, exporting to more than five countries.",
   },
   {
-    number: "02",
+    sector: "Design",
     name: "Sushrud Design",
-    category: "Design",
-    description:
-      "A design-led venture focused on thoughtful solutions and bringing ideas into the world.",
+    text: "A design-led venture focused on thoughtful solutions and bringing ideas into the world.",
   },
   {
-    number: "03",
+    sector: "Sales & distribution",
     name: "Erfolg Ganar Sales LLP",
-    category: "Sales & distribution",
-    description:
-      "A sales and distribution business built around relationships, execution and long-term value.",
+    text: "A sales and distribution business built around relationships, execution and long-term value.",
   },
   {
-    number: "04",
+    sector: "Pharmaceuticals",
     name: "Sushrud Pharmaceutical LLP",
-    category: "Pharmaceuticals",
-    description:
-      "A pharmaceutical advisory business focused on regulatory compliance, quality assurance, and market access.",
+    text: "A pharmaceutical advisory business focused on regulatory compliance, quality assurance, and market access.",
   },
   {
-    number: "05",
+    sector: "Luxury e-commerce",
     name: "De-Rexito",
-    category: "Luxury E-commerce",
-    description:
-      "A luxury clothing and lifestyle e-commerce brand focused on premium design, product quality, and an elevated customer experience.",
+    text: "A luxury clothing and lifestyle e-commerce brand focused on premium design, product quality, and an elevated customer experience.",
   },
 ];
 
 export const advisory = [
   {
-    number: "01",
     title: "Wealth management",
-    description:
-      "Bring savings, investments and life goals into one considered plan, reviewed as life evolves.",
+    text: "Bring savings, investments and life goals into one considered plan, reviewed as life evolves.",
     tag: "Build with intention",
   },
   {
-    number: "02",
     title: "Equity management",
-    description:
-      "Create an investment approach aligned with your time horizon, objectives and capacity for risk.",
+    text: "Create an investment approach aligned with your time horizon, objectives and capacity for risk.",
     tag: "Clarity over noise",
   },
   {
-    number: "03",
     title: "Retirement planning",
-    description:
-      "Translate the future you want into a practical target, timeline and disciplined funding plan.",
+    text: "Translate the future you want into a practical target, timeline and disciplined funding plan.",
     tag: "Think beyond today",
   },
   {
-    number: "04",
     title: "Stock market advisory",
-    description:
-      "Make sense of market opportunities with a clear thesis, context and transparent reasoning.",
+    text: "Make sense of market opportunities with a clear thesis, context and transparent reasoning.",
     tag: "Research-led perspective",
   },
   {
-    number: "05",
     title: "Redevelopment & PMC advisory",
-    description:
-      "Support societies and property owners through redevelopment feasibility, evaluation and developer selection.",
+    text: "Support societies and property owners through redevelopment feasibility, evaluation and developer selection.",
     tag: "Navigate complexity",
   },
-];
-
-export const principles = [
-  "Plan before you invest",
-  "Explain the reasoning behind every recommendation",
-  "Think in decades, not days",
 ];
