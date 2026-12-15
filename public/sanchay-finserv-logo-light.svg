@@ -4,6 +4,6 @@
 <rect x="61.500" y="58" width="17" height="46" rx="8.5" fill="#FFFFFF"/>
 <rect x="87" y="38" width="17" height="66" rx="8.5" fill="#E8A317"/>
 <circle cx="44.500" cy="52" r="7" fill="#E8A317"/>
-<text x="162" y="82" font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="76" font-weight="800" letter-spacing="-1.5" fill="#FFFFFF">Sanchay</text>
-<text x="166" y="118" font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="500" letter-spacing="9" fill="#B7C4D6">FINSERV</text>
+<text x="162" y="80" font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="80" font-weight="800" letter-spacing="-1.5" fill="#FFFFFF">Sanchay</text>
+<text x="166" y="118" font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="40" font-weight="500" letter-spacing="9" fill="#B7C4D6">FINSERV</text>
 </svg>

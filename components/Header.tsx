@@ -14,19 +14,22 @@ export default function Header() {
     const onScroll = () => setSolid(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
+
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
     };
+
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+
     return () => {
       document.body.style.overflow = "";
     };
@@ -35,7 +38,11 @@ export default function Header() {
   return (
     <header className={`site-header on-dark${solid || open ? " is-solid" : ""}`}>
       <div className="wrap header-inner">
-        <a className="brand" href="#top" aria-label="Sanchay Finserv, back to top">
+        <a
+          className="brand"
+          href="#top"
+          aria-label="Sanchay Finserv, back to top"
+        >
           <Image
             src="/sanchay-finserv-logo-light.svg"
             alt="Sanchay Finserv"
@@ -53,7 +60,10 @@ export default function Header() {
           ))}
         </nav>
 
-        <a className="btn btn-gold btn-small header-cta" href="#contact">
+        <a
+          className="btn btn-gold btn-small header-cta"
+          href="#contact"
+        >
           Let&apos;s talk
         </a>
 
@@ -63,7 +73,7 @@ export default function Header() {
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           aria-controls="mobile-menu"
-          onClick={() => setOpen((v) => !v)}
+          onClick={() => setOpen((value) => !value)}
         >
           {open ? <X size={22} /> : <Menu size={22} />}
         </button>
@@ -81,12 +91,17 @@ export default function Header() {
             transition={{ duration: 0.2 }}
           >
             {navItems.map((item) => (
-              <a key={item.href} href={item.href} onClick={() => setOpen(false)}>
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setOpen(false)}
+              >
                 {item.label}
               </a>
             ))}
+
             <a
-              className="btn btn-gold"
+              className="btn btn-gold btn-small"
               href="#contact"
               onClick={() => setOpen(false)}
             >

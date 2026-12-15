@@ -14,37 +14,37 @@ export default function Hero() {
     reduce
       ? {}
       : {
-          initial: { y: "110%" },
-          animate: { y: 0 },
-          transition: { duration: 0.9, delay, ease: EASE },
-        };
+        initial: { y: "110%" },
+        animate: { y: 0 },
+        transition: { duration: 0.9, delay, ease: EASE },
+      };
 
   const fade = (delay: number): MotionProps =>
     reduce
       ? {}
       : {
-          initial: { opacity: 0 },
-          animate: { opacity: 1 },
-          transition: { duration: 0.8, delay, ease: EASE },
-        };
+        initial: { opacity: 0 },
+        animate: { opacity: 1 },
+        transition: { duration: 0.8, delay, ease: EASE },
+      };
 
   const reveal = (delay: number): MotionProps =>
     reduce
       ? {}
       : {
-          initial: { clipPath: "inset(100% 0 0 0)" },
-          animate: { clipPath: "inset(0% 0 0 0)" },
-          transition: { duration: 1.1, delay, ease: EASE },
-        };
+        initial: { clipPath: "inset(100% 0 0 0)" },
+        animate: { clipPath: "inset(0% 0 0 0)" },
+        transition: { duration: 1.1, delay, ease: EASE },
+      };
 
   const bar = (delay: number): MotionProps =>
     reduce
       ? {}
       : {
-          initial: { scaleY: 0 },
-          animate: { scaleY: 1 },
-          transition: { duration: 0.9, delay, ease: EASE },
-        };
+        initial: { scaleY: 0 },
+        animate: { scaleY: 1 },
+        transition: { duration: 0.9, delay, ease: EASE },
+      };
 
   return (
     <section id="top" className="hero on-dark">
@@ -116,11 +116,22 @@ export default function Hero() {
           </div>
 
           <motion.figcaption className="portrait-meta" {...fade(1.0)}>
-            <span>
-              <strong>{site.person}</strong>
-              <small>Founder &amp; CEO</small>
+            <span className="flex items-start gap-3">
+              <Image
+                src="/hdfc-life-logo.jpg"
+                alt="HDFC Life"
+                width={180}
+                height={60}
+                className="h-12 w-auto max-w-[150px] object-contain"
+              />
+
+              <span className="flex flex-col">
+                <strong>{site.person}</strong>
+                <small>Financial &amp; Wealth Advisor</small>
+            <em className="mt-2">Driven by purpose</em>
+              </span>
             </span>
-            <em>Driven by purpose</em>
+
           </motion.figcaption>
         </figure>
       </div>

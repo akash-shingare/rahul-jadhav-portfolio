@@ -24,8 +24,7 @@ export default function Footer() {
         </div>
         <p className="legal">
           Information on this website is for general informational purposes
-          only and should not be construed as investment advice or a
-          solicitation.
+          only.
         </p>
       </div>
     </footer>

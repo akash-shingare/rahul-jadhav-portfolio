@@ -5,7 +5,7 @@ export const site = {
   phone: "+91 77100 30892",
   phoneHref: "tel:+917710030892",
   /** Put a portrait in /public (for example "/rahul.jpg") and set the path here. */
-  photo: "/rahul-office.png" as string | null,
+  photo: "/logo.jpeg" as string | null,
 };
 
 export const navItems: ReadonlyArray<{ label: string; href: string }> = [
@@ -38,7 +38,7 @@ export const ventures = [
     text: "Laboratory equipment manufacturer with an international footprint, exporting to more than five countries.",
   },
   {
-    sector: "Design",
+    sector: "Architectural Design & Consultancy",
     name: "Sushrud Design",
     text: "A design-led venture focused on thoughtful solutions and bringing ideas into the world.",
   },
@@ -74,6 +74,11 @@ export const advisory = [
     title: "Retirement planning",
     text: "Translate the future you want into a practical target, timeline and disciplined funding plan.",
     tag: "Think beyond today",
+  },
+  {
+    title:"Insurance advisory",
+    text: "Evaluate protection needs and options with clarity, context and a long-term view.",
+    tag: "Protect what matters",
   },
   {
     title: "Stock market advisory",
