@@ -90,7 +90,7 @@ export default function Contact() {
           <ul className="contact-details">
             <li>
               <span className="detail-label">
-                <Mail size={16} aria-hidden="true" /> Email Rahul
+                <Mail size={16} aria-hidden="true" /> Email Rahul Jadhav
               </span>
               <a className="detail-value" href={`mailto:${site.email}`}>
                 {site.email}
