@@ -24,6 +24,7 @@ export default function Contact() {
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
     const form = formRef.current;
     if (!form || status.state === "sending") return;
 
@@ -31,8 +32,8 @@ export default function Contact() {
 
     // Honeypot: real visitors never fill this hidden field.
     if (String(data.get("company") || "").trim() !== "") {
-      setStatus({ state: "success" });
       form.reset();
+      setStatus({ state: "success" });
       return;
     }
 
@@ -47,6 +48,7 @@ export default function Contact() {
       });
       return;
     }
+
     if (!EMAIL_PATTERN.test(email)) {
       setStatus({
         state: "error",
@@ -54,6 +56,7 @@ export default function Contact() {
       });
       return;
     }
+
     if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
       setStatus({
         state: "error",
@@ -63,16 +66,25 @@ export default function Contact() {
     }
 
     setStatus({ state: "sending" });
+
     try {
       await emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, form, {
         publicKey: PUBLIC_KEY,
       });
-      setStatus({ state: "success" });
+
+      // Clear the form only after EmailJS confirms the email was sent.
       form.reset();
-    } catch {
+      setStatus({ state: "success" });
+    } catch (error) {
+      console.error("EmailJS error:", error);
+
+      if (error && typeof error === "object" && "text" in error) {
+        console.error("EmailJS response:", error.text);
+      }
+
       setStatus({
         state: "error",
-        message: `Your message was not sent. Try again, or email ${site.email}.`,
+        message: "Your message could not be sent. Please try again.",
       });
     }
   };
@@ -114,7 +126,9 @@ export default function Contact() {
 
         <div className="form-card">
           <h3 className="form-title">Send a message</h3>
-          <p className="form-sub">I&apos;d love to hear what you&apos;re working on.</p>
+          <p className="form-sub">
+            I&apos;d love to hear what you&apos;re working on.
+          </p>
 
           <form ref={formRef} onSubmit={onSubmit} noValidate className="form">
             <div className="form-row">
