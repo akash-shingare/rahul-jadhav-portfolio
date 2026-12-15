@@ -53,11 +53,11 @@ export default function About() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="relative isolate overflow-hidden bg-[#fffdf7] py-16 text-neutral-950 dark:bg-[#0b0a08] dark:text-neutral-50 sm:py-20 lg:py-24"
+      className="relative isolate overflow-hidden bg-[#fffdf7] py-16 text-neutral-950 sm:py-20 lg:py-24"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-36 top-16 h-80 w-80 rounded-full bg-amber-300/15 blur-[100px] dark:bg-amber-500/[0.06]"
+        className="pointer-events-none absolute -right-36 top-16 h-80 w-80 rounded-full bg-amber-300/15 blur-[100px]"
       />
 
       <div className="relative mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-12">
@@ -71,9 +71,9 @@ export default function About() {
           >
             <motion.p
               variants={fadeUp}
-              className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-amber-700 dark:text-amber-400"
+              className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-amber-700"
             >
-              About Rahul
+              About Rahul Jadhav
             </motion.p>
 
             <motion.h2
@@ -82,14 +82,14 @@ export default function About() {
               className="max-w-3xl text-[clamp(2.5rem,5vw,4.75rem)] font-medium leading-[1.02] tracking-[-0.06em]"
             >
               A clearer path to your{" "}
-              <span className="font-serif italic text-amber-700 dark:text-amber-400">
+              <span className="font-serif italic text-amber-700">
                 next chapter.
               </span>
             </motion.h2>
 
             <motion.p
               variants={fadeUp}
-              className="mt-6 max-w-2xl text-base leading-7 text-stone-600 dark:text-stone-400 sm:text-lg sm:leading-8"
+              className="mt-6 max-w-2xl text-base leading-7 text-stone-600 sm:text-lg sm:leading-8"
             >
               I&apos;m a Financial and Wealth Adviser with HDFC Life. I help
               individuals and families explore financial protection and
@@ -113,25 +113,25 @@ export default function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.6, ease }}
-            className="relative overflow-hidden rounded-[28px] border border-stone-200 bg-white/80 p-6 shadow-sm dark:border-white/10 dark:bg-neutral-950 sm:p-8"
+            className="relative overflow-hidden rounded-[28px] border border-stone-200 bg-white/80 p-6 shadow-sm sm:p-8"
           >
             <div
               aria-hidden="true"
-              className="absolute -right-12 -top-12 h-40 w-40 rounded-full bg-amber-200/25 blur-3xl dark:bg-amber-300/[0.06]"
+              className="absolute -right-12 -top-12 h-40 w-40 rounded-full bg-amber-200/25 blur-3xl"
             />
 
             <div className="relative">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-stone-500 dark:text-stone-400">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-stone-500">
                 Financial &amp; Wealth Adviser
               </p>
 
-              <blockquote className="mt-5 text-xl font-medium leading-8 tracking-[-0.025em] text-neutral-900 dark:text-neutral-100 sm:text-2xl sm:leading-9">
+              <blockquote className="mt-5 text-xl font-medium leading-8 tracking-[-0.025em] text-neutral-900 sm:text-2xl sm:leading-9">
                 “Clear information. Thoughtful conversations. Decisions that
                 are yours to make.”
               </blockquote>
 
-              <div className="mt-8 flex items-center gap-4 border-t border-stone-200 pt-6 dark:border-white/10">
-                <div className="flex h-[58px] w-[150px] shrink-0 items-center justify-center rounded-2xl border border-stone-200 bg-white px-3 dark:border-white/10 dark:bg-neutral-900">
+              <div className="mt-8 flex items-center gap-4 border-t border-stone-200 pt-6">
+                <div className="flex h-[58px] w-[150px] shrink-0 items-center justify-center rounded-2xl border border-stone-200 bg-white px-3">
                   <Image
                     src="/hdfc-life-logo.jpg"
                     alt="HDFC Life"
@@ -142,10 +142,10 @@ export default function About() {
                 </div>
 
                 <div>
-                  <p className="font-semibold text-neutral-950 dark:text-white">
+                  <p className="font-semibold text-neutral-950">
                     Rahul Jadhav
                   </p>
-                  <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">
+                  <p className="mt-1 text-sm text-stone-600">
                     Financial &amp; Wealth Adviser
                   </p>
                 </div>
@@ -160,11 +160,11 @@ export default function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.6, ease }}
-          className="relative mt-16 overflow-hidden rounded-[32px] border border-amber-200/70 bg-[#fff8e8] p-6 dark:border-amber-200/15 dark:bg-[#15110b] sm:mt-20 sm:p-9 lg:p-12"
+          className="relative mt-16 overflow-hidden rounded-[32px] border border-amber-200/70 bg-[#fff8e8] p-6 sm:mt-20 sm:p-9 lg:p-12"
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-16 -top-20 h-72 w-72 rounded-full bg-amber-300/20 blur-[90px] dark:bg-amber-400/[0.07]"
+            className="pointer-events-none absolute -right-16 -top-20 h-72 w-72 rounded-full bg-amber-300/20 blur-[90px]"
           />
 
           <div className="relative grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-14">
@@ -173,29 +173,29 @@ export default function About() {
                 <FiHeart className="h-5 w-5" />
               </span>
 
-              <p className="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-amber-800 dark:text-amber-300">
+              <p className="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-amber-800">
                 Our purpose
               </p>
 
-              <h3 className="mt-3 text-3xl font-semibold leading-tight tracking-[-0.05em] text-neutral-950 dark:text-white sm:text-4xl">
+              <h3 className="mt-3 text-3xl font-semibold leading-tight tracking-[-0.05em] text-neutral-950 sm:text-4xl">
                 Sanchay Finserv
-                <span className="mt-2 block font-serif font-normal italic text-amber-800 dark:text-amber-300">
+                <span className="mt-2 block font-serif font-normal italic text-amber-800">
                   Empowering society through financial awareness
                 </span>
               </h3>
 
-              <div className="mt-7 flex items-center gap-2 text-sm font-medium text-stone-700 dark:text-stone-300">
-                <FiShield className="h-4 w-4 text-amber-800 dark:text-amber-300" />
+              <div className="mt-7 flex items-center gap-2 text-sm font-medium text-stone-700">
+                <FiShield className="h-4 w-4 text-amber-800" />
                 Building trust through informed decisions
               </div>
             </div>
 
-            <div className="space-y-4 text-sm leading-7 text-stone-700 dark:text-stone-300 sm:text-base">
+            <div className="space-y-4 text-sm leading-7 text-stone-700 sm:text-base">
               {missionParagraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
 
-              <p className="border-t border-amber-300/50 pt-5 font-semibold leading-7 text-neutral-950 dark:border-amber-200/15 dark:text-white">
+              <p className="border-t border-amber-300/50 pt-5 font-semibold leading-7 text-neutral-950">
                 Empowering individuals. Strengthening families. Building a
                 financially resilient society.
               </p>
@@ -207,7 +207,7 @@ export default function About() {
         <div className="mt-20 sm:mt-24">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-amber-700 dark:text-amber-400">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-amber-700">
                 A considered approach
               </p>
               <h3 className="text-2xl font-semibold tracking-[-0.045em] sm:text-3xl">
@@ -215,7 +215,7 @@ export default function About() {
               </h3>
             </div>
 
-            <p className="max-w-md text-sm leading-6 text-stone-600 dark:text-stone-400">
+            <p className="max-w-md text-sm leading-6 text-stone-600">
               Good planning begins with understanding. These principles guide
               each conversation.
             </p>
@@ -232,24 +232,24 @@ export default function About() {
               <motion.li
                 key={step.title}
                 variants={fadeUp}
-                className="group relative flex min-h-[220px] flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white/80 p-6 transition duration-300 hover:-translate-y-1 hover:border-amber-400/70 hover:shadow-[0_18px_40px_rgba(120,80,0,0.08)] dark:border-white/10 dark:bg-neutral-950 dark:hover:border-amber-300/30 sm:p-7"
+                className="group relative flex min-h-[220px] flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white/80 p-6 transition duration-300 hover:-translate-y-1 hover:border-amber-400/70 hover:shadow-[0_18px_40px_rgba(120,80,0,0.08)] sm:p-7"
               >
                 <span
                   aria-hidden="true"
-                  className="absolute -right-2 -top-7 select-none text-8xl font-semibold tracking-[-0.08em] text-stone-100 transition-colors group-hover:text-amber-100/70 dark:text-white/[0.035] dark:group-hover:text-amber-300/[0.06]"
+                  className="absolute -right-2 -top-7 select-none text-8xl font-semibold tracking-[-0.08em] text-stone-100 transition-colors group-hover:text-amber-100/70"
                 >
                   0{index + 1}
                 </span>
 
-                <span className="relative grid h-9 w-9 place-items-center rounded-full bg-amber-100 text-amber-900 dark:bg-amber-300/10 dark:text-amber-300">
+                <span className="relative grid h-9 w-9 place-items-center rounded-full bg-amber-100 text-amber-900">
                   <FiCheck className="h-4 w-4" />
                 </span>
 
-                <h4 className="relative mt-6 text-lg font-semibold tracking-tight text-neutral-950 dark:text-white">
+                <h4 className="relative mt-6 text-lg font-semibold tracking-tight text-neutral-950">
                   {step.title}
                 </h4>
 
-                <p className="relative mt-2 text-sm leading-6 text-stone-600 dark:text-stone-400">
+                <p className="relative mt-2 text-sm leading-6 text-stone-600">
                   {step.text}
                 </p>
               </motion.li>
@@ -258,27 +258,25 @@ export default function About() {
         </div>
 
         {/* Leadership philosophy */}
-        <div className="mt-16 grid gap-8 border-t border-stone-200 pt-8 dark:border-white/10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16 lg:pt-10">
+        <div className="mt-16 grid gap-8 border-t border-stone-200 pt-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16 lg:pt-10">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-700 dark:text-amber-400">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-700">
               Leadership philosophy
             </p>
 
             <p className="mt-4 text-2xl font-semibold leading-tight tracking-[-0.04em] sm:text-3xl">
               Build with purpose.
               <br />
-              <span className="text-amber-700 dark:text-amber-400">
-                Lead with conviction.
-              </span>
+              <span className="text-amber-700">Lead with conviction.</span>
             </p>
           </div>
 
-          <div className="space-y-4 text-sm leading-7 text-stone-600 dark:text-stone-400 sm:text-base">
+          <div className="space-y-4 text-sm leading-7 text-stone-600 sm:text-base">
             {leadershipParagraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
 
-            <p className="font-semibold text-neutral-900 dark:text-neutral-100">
+            <p className="font-semibold text-neutral-900">
               Build with purpose. Lead with conviction. Execute with discipline.
               Create lasting value.
             </p>
